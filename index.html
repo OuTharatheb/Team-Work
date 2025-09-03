@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #1a2a6c;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            width: 75px;
+            height: 3px;
+            background-color: rgba(23,124,229);
+            display: block;
+            position: absolute;
+            border-radius: 5px;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #1a2a6c;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background-color: #1a2a6c;
+            color: white;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2a3c9c;
+        }
+
+        .switch-form {
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .switch-form a {
+            color: #1a2a6c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #d9534f;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f8d7da;
+            display: none;
+        }
+
+        .success {
+            color: #28a745;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #d4edda;
+            display: none;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .weak {
+            color: #d9534f;
+        }
+
+        .medium {
+            color: #f0ad4e;
+        }
+
+        .strong {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="auth-container">
+        <!-- Login Form -->
+        <form id="login-form">
+            <h1>Login</h1>
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit">Sign In</button>
+            <div class="error" id="login-error"></div>
+            <div class="switch-form">
+                Don't have an account? <a href="#" id="show-signup">Sign up</a>
+            </div>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" style="display: none;">
+            <h1>Sign Up</h1>
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" required>
+                <div class="password-strength" id="password-strength"></div>
+            </div>
+            <div class="form-group">
+                <label for="signup-confirm-password">Confirm Password</label>
+                <input type="password" id="signup-confirm-password" required>
+            </div>
+            <button type="submit">Sign Up</button>
+            <div class="error" id="signup-error"></div>
+            <div class="success" id="signup-success"></div>
+            <div class="switch-form">
+                Already have an account? <a href="#" id="show-login">Log in</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const showSignup = document.getElementById('show-signup');
+            const showLogin = document.getElementById('show-login');
+            const loginError = document.getElementById('login-error');
+            const signupError = document.getElementById('signup-error');
+            const signupSuccess = document.getElementById('signup-success');
+            const passwordInput = document.getElementById('signup-password');
+            const passwordStrength = document.getElementById('password-strength');
+
+            // Switch between login and signup forms
+            showSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                clearErrors();
+            });
+
+            showLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                signupForm.style.display = 'none';
+                loginForm.style.display = 'block';
+                clearErrors();
+            });
+
+            // Password strength indicator
+            passwordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                if (password.length === 0) {
+                    passwordStrength.style.display = 'none';
+                    return;
+                }
+                
+                passwordStrength.style.display = 'block';
+                
+                // Check password strength
+                let strength = 'Weak';
+                let strengthClass = 'weak';
+                
+                if (password.length >= 8) {
+                    strength = 'Medium';
+                    strengthClass = 'medium';
+                    
+                    if (password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) {
+                        strength = 'Strong';
+                        strengthClass = 'strong';
+                    }
+                }
+                
+                passwordStrength.textContent = `Password strength: ${strength}`;
+                passwordStrength.className = `password-strength ${strengthClass}`;
+            });
+
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                clearErrors();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Validate inputs
+                if (!email || !password) {
+                    showError(loginError, 'Please fill in all fields');
+                    return;
+                }
+                
+                // Check if user exists
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.email === email);
+                
+                if (!user) {
+                    showError(loginError, 'No account found with this email');
+                    return;
+                }
+                
+                // Check password (in a real app, we'd compare hashed passwords)
+                if (user.password !== password) {
+                    showError(loginError, 'Incorrect password');
+                    return;
+                }
+                
+                // Store logged in user in session
+                sessionStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Redirect to Home.html
+                window.location.href = 'Home.html';
+            });
+
+            // Signup form submission
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                clearErrors();
+                
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm-password').value;
+                
+                // Validate inputs
+                if (!name || !email || !password || !confirmPassword) {
+                    showError(signupError, 'Please fill in all fields');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showError(signupError, 'Passwords do not match');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    showError(signupError, 'Password must be at least 8 characters long');
+                    return;
+                }
+                
+                // Check if email is already registered
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                if (users.some(user => user.email === email)) {
+                    showError(signupError, 'Email is already registered');
+                    return;
+                }
+                
+                // Create new user (in a real app, we'd hash the password)
+                const newUser = {
+                    id: Date.now().toString(),
+                    name,
+                    email,
+                    password // In a real app, this would be hashed
+                };
+                
+                // Save user to localStorage
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Show success message
+                signupSuccess.textContent = 'Account created successfully! You can now login.';
+                signupSuccess.style.display = 'block';
+                
+                // Clear form
+                signupForm.reset();
+                passwordStrength.style.display = 'none';
+                
+                // Switch to login form after a delay
+                setTimeout(() => {
+                    signupForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                    signupSuccess.style.display = 'none';
+                }, 2000);
+            });
+
+            // Helper functions
+            function showError(element, message) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+            
+            function clearErrors() {
+                loginError.style.display = 'none';
+                signupError.style.display = 'none';
+                signupSuccess.style.display = 'none';
+            }
+
+            // Check if user is already logged in
+            const currentUser = sessionStorage.getItem('currentUser');
+            if (currentUser) {
+                window.location.href = 'Home.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', serif;
+}
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+.container {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+}
+.quote-box {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-box h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    position: relative;
+    color: #333;
+}
+.quote-box h2::after {
+    content: '';
+    width: 75px;
+    height: 3px;
+    background-color: rgba(23,124,229);
+    display: block;
+    position: absolute;
+    border-radius: 5px;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.quote-box blockquote {
+    font-size: 26px;
+    min-height: 120px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.quote-box blockquote::before, .quote-box blockquote::after {
+    content: '"';
+    color: #177ce5;
+    font-size: 40px;
+    font-family: Georgia, serif;
+}
+.quote-box span {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    position: relative;
+    font-style: italic;
+    color: #666;
+    font-size: 18px;
+}
+.quote-box div {
+    margin-top: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.quote-box button {
+    background: rgb(23,124,229);
+    color: #fff;
+    border-radius: 25px;
+    width: 160px;
+    border: 1px solid rgb(23,124,229);
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    font-weight: 500;
+}
+.quote-box button:hover {
+    background: rgb(18, 100, 196);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.quote-box button i {
+    margin-right: 8px;
+}
+.quote-box button:nth-child(2) {
+    background: transparent;
+    color: #333;
+}
+.quote-box button:nth-child(2):hover {
+    background: #f0f0f0;
+}
+
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(23,124,229,.3);
+    border-radius: 50%;
+    border-top-color: rgb(23,124,229);
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#share-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+.share-modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 90%;
+    max-height: 90%;
+}
+.share-modal img {
+    max-width: 100%;
+    max-height: 70vh;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+.share-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.share-modal-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+.share-modal-actions button.download-btn {
+    background: rgb(23,124,229);
+    color: white;
+}
+.share-modal-actions button.close-btn {
+    background: #f0f0f0;
+    color: #333;
+}
+.share-modal-actions button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+#quote-canvas {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .quote-box {
+        padding: 30px 20px;
+    }
+    
+    .quote-box blockquote {
+        font-size: 22px;
+    }
+    
+    .quote-box div {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .quote-box button {
+        width: 200px;
+    }
+    
+    .share-modal-actions {
+        flex-direction: column;
+    }
+}
